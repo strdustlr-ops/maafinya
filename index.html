@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>for you.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff7fb, #f0f9ff, #fdeefc);
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: #2c2c4e;
+      }
+
+      .card {
+        background: white;
+        border-radius: 26px;
+        padding: 52px 40px;
+        max-width: 560px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(219, 112, 255, 0.2),
+          0 6px 16px rgba(106, 90, 205, 0.1);
+        position: relative;
+        z-index: 10;
+        overflow: hidden;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        bottom: -40px;
+        right: -40px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 105, 180, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      h1 {
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 22px;
+        background: linear-gradient(95deg, #8a2be2, #ff4da6, #4a90e2);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1.3;
+      }
+
+      p {
+        font-size: 17px;
+        color: #4a4a68;
+        margin-bottom: 28px;
+        line-height: 1.65;
+        font-weight: 500;
+      }
+
+      select {
+        width: 100%;
+        padding: 15px 18px;
+        border: 1px solid #eae6ff;
+        border-radius: 16px;
+        font-family: "Poppins", sans-serif;
+        font-size: 16px;
+        outline: none;
+        background: #fbf8ff;
+        margin-bottom: 26px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      select:focus {
+        border-color: #b06bff;
+        box-shadow: 0 0 0 3px rgba(176, 107, 255, 0.25);
+      }
+
+      button {
+        background: linear-gradient(100deg, #b06bff, #ff5ec3);
+        color: white;
+        border: none;
+        padding: 16px;
+        font-family: "Poppins", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        border-radius: 16px;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 18px rgba(176, 107, 255, 0.4);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 22px rgba(176, 107, 255, 0.6);
+      }
+
+      .screen {
+        display: none;
+        opacity: 0;
+        transform: scale(0.98);
+        animation: popIn 0.5s ease forwards;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      @keyframes popIn {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .footer {
+        margin-top: 32px;
+        font-size: 13px;
+        color: #9a9ab8;
+        font-weight: 500;
+      }
+
+      .shake {
+        animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-6px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(6px);
+        }
+      }
+
+      .blink {
+        animation: blink 1.5s infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <!-- Step 1: Nama -->
+      <div class="screen active" id="s1">
+        <h1>Hai, kamu... 💖</h1>
+        <p>Aku pengin panggil kamu dengan nama yang paling kamu suka.</p>
+        <select id="nickname">
+          <option value="" disabled selected>Pilih satu, ya?</option>
+          <option value="Sayang">Sayang</option>
+          <option value="Rani">Rani</option>
+          <option value="Andung">Andung</option>
+          <option value="Zuhana">Zuhana</option>
+        </select>
+        <button onclick="go(2)">Lanjut</button>
+      </div>
+
+      <!-- Step 2: Kenalan -->
+      <div class="screen" id="s2">
+        <h1>Hai, <span id="name2">...</span></h1>
+        <p>
+          Aku bikin ini karena aku nggak bisa ngomong langsung.<br />Tapi yang
+          aku rasain... beneran.
+        </p>
+        <button onclick="go(3)">Aku dengar</button>
+      </div>
+
+      <!-- Step 3: Pacar? (Loop 1) -->
+      <div class="screen" id="s3">
+        <h1>Kita masih pacaran, kan?</h1>
+        <p>
+          Aku tahu kamu mungkin marah...<br />Tapi di hati aku, kamu tetap
+          pacarku.
+        </p>
+        <select id="pacar1">
+          <option value="" disabled selected>Jujur aja, ya?</option>
+          <option value="iya">Iya, kita masih pacaran 💑</option>
+          <option value="belum">Belum yakin...</option>
+          <option value="nggak">Nggak, kita udah putus</option>
+        </select>
+        <button onclick="checkPacar(1)">Kirim</button>
+      </div>
+
+      <!-- Step 3b: Pacar? (Loop 2 - lebih sedih) -->
+      <div class="screen" id="s3b">
+        <h1>Yakin nggak, <span id="name3b">...</span>?</h1>
+        <p>
+          Aku beneran nggak rela kalau kita beneran putus.<br />Kamu tau kan,
+          aku cuma punya kamu?
+        </p>
+        <select id="pacar2">
+          <option value="" disabled selected>Pikir-pikir lagi?</option>
+          <option value="iya">Iya, kita masih pacaran 💞</option>
+          <option value="belum">Mungkin... masih sayang</option>
+          <option value="nggak">Yakin, kita udah selesai</option>
+        </select>
+        <button onclick="checkPacar(2)">Jawab lagi</button>
+      </div>
+
+      <!-- Step 3c: Pacar? (Loop 3 - terakhir, paling tulus) -->
+      <div class="screen" id="s3c">
+        <h1><span class="blink">Please...</span></h1>
+        <p>
+          Kalau kamu bilang "nggak" sekali lagi...<br />Aku bakal nangis beneran
+          😢
+        </p>
+        <select id="pacar3">
+          <option value="" disabled selected>Aku mohon...</option>
+          <option value="iya">Iya, kamu pacarku 💖</option>
+          <option value="belum">Aku masih sayang</option>
+          <option value="nggak">Nggak, aku serius</option>
+        </select>
+        <button onclick="checkPacar(3)">Jawab terakhir</button>
+      </div>
+
+      <!-- Step 4: Puji -->
+      <div class="screen" id="s4">
+        <h1>Kamu itu... sempurna buat aku</h1>
+        <p>
+          Sabar, lembut, dan selalu mikirin perasaan orang.<br />
+          Aku nggak bakal nemu orang kayak kamu lagi,
+          <span id="name4">...</span>.
+        </p>
+        <button onclick="go(5)">Lanjut</button>
+      </div>
+
+      <!-- Step 5: Maafin? (Loop 1) -->
+      <div class="screen" id="s5">
+        <h1>Mau maafin aku?</h1>
+        <p>Aku janji bakal berubah. Serius kali ini.</p>
+        <select id="maaf1">
+          <option value="" disabled selected>Jawab jujur...</option>
+          <option value="iya">Iya, dimaafin 💕</option>
+          <option value="belum">Belum yakin</option>
+          <option value="nggak">Nggak, belum bisa</option>
+        </select>
+        <button onclick="checkMaaf(1)">Kirim</button>
+      </div>
+
+      <!-- Step 5b: Maafin? (Loop 2) -->
+      <div class="screen" id="s5b">
+        <h1>Yakin nggak mau maafin?</h1>
+        <p>
+          Aku beneran nyesel, <span id="name5b">...</span>.<br />Nggak di
+          maafin, aku kayak hidup tanpa warna.
+        </p>
+        <select id="maaf2">
+          <option value="" disabled selected>Pikir lagi?</option>
+          <option value="iya">Iya, aku maafin kamu 💖</option>
+          <option value="belum">Mungkin nanti...</option>
+          <option value="nggak">Sumpah, belum bisa</option>
+        </select>
+        <button onclick="checkMaaf(2)">Jawab</button>
+      </div>
+
+      <!-- Step 5c: Maafin? (Loop 3 - terakhir) -->
+      <div class="screen" id="s5c">
+        <h1>BENERAN NGGAK DIMAAFIN? 😢</h1>
+        <p>
+          Aku udah coba sekuat tenaga...<br />Tapi kalau kamu bilang "nggak"
+          sekali lagi, aku nurut.
+        </p>
+        <select id="maaf3">
+          <option value="" disabled selected>Jawaban terakhirmu...</option>
+          <option value="iya">Iya, aku maafin 💞</option>
+          <option value="belum">Masih mikir...</option>
+          <option value="nggak">Beneran nggak dimaafin</option>
+        </select>
+        <button onclick="checkMaaf(3)">Kirim jawaban</button>
+      </div>
+
+      <!-- Step 6: Terima kasih -->
+      <div class="screen" id="s6">
+        <h1>Makasih, <span id="name6">Sayang</span> 💗</h1>
+        <p>
+          Apa pun jawaban kamu, aku hargai.<br />
+          Tapi kalau kamu maafin... aku janji: nggak akan buat kamu nangis lagi.
+        </p>
+        <div class="footer">
+          Ditulis dari hati, oleh Raja — buat kamu yang nggak terganti.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let nickname = "";
+
+      function go(step) {
+        if (step === 2) {
+          nickname = document.getElementById("nickname").value;
+          if (!nickname) {
+            document.querySelector("button").classList.add("shake");
+            setTimeout(
+              () => document.querySelector("button").classList.remove("shake"),
+              600
+            );
+            alert("Pilih dulu nama yang kamu suka, ya? ❤️");
+            return;
+          }
+          ["name2", "name3b", "name4", "name5b", "name6"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = nickname;
+          });
+        }
+
+        showScreen(step);
+      }
+
+      function showScreen(step) {
+        document.querySelector(".screen.active").classList.remove("active");
+        setTimeout(() => {
+          document.getElementById(`s${step}`).classList.add("active");
+        }, 250);
+      }
+
+      function checkPacar(attempt) {
+        const val = document.getElementById(`pacar${attempt}`).value;
+        if (!val) {
+          alert("Jawab dulu, ya? Aku nunggu... 🫠");
+          return;
+        }
+
+        if (val === "iya") {
+          showScreen(4);
+        } else if (attempt < 3) {
+          showScreen(3 + attempt); // s3b (4), s3c (5)
+        } else {
+          // Setelah 3x jawab "nggak", tetap lanjut ke puji (biar tetap romantis)
+          showScreen(4);
+        }
+      }
+
+      function checkMaaf(attempt) {
+        const val = document.getElementById(`maaf${attempt}`).value;
+        if (!val) {
+          alert("Aku butuh jawaban jujur darimu... 💔");
+          return;
+        }
+
+        if (val === "iya") {
+          showScreen(6);
+        } else if (attempt < 3) {
+          showScreen(5 + attempt); // s5b (6), s5c (7)
+        } else {
+          showScreen(6);
+        }
+      }
+
+      // Kirim ke Formspree (opsional)
+      window.addEventListener("beforeunload", () => {
+        const data = { nickname };
+        const pacar = [...document.querySelectorAll("[id^=pacar]")]
+          .map((el) => el.value)
+          .find((v) => v);
+        const maaf = [...document.querySelectorAll("[id^=maaf]")]
+          .map((el) => el.value)
+          .find((v) => v);
+        if (pacar) data.pacar = pacar;
+        if (maaf) data.maaf = maaf;
+        if (pacar || maaf) {
+          navigator.sendBeacon(
+            "https://formspree.io/f/xyzbwnny",
+            JSON.stringify(data)
+          );
+        }
+      });
+    </script>
+  </body>
+</html>
